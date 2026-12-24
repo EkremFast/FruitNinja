@@ -20,7 +20,7 @@
 <em> follow me on weibo http://weibo.com/baidujs </em>
 <em> or learn more, to see http://tangram.baidu.com </em>
 <canvas id="view" width="640" height="480"></canvas>
-<button id="fullscreen-button" type="button" aria-label="Enter fullscreen">Fullscreen</button>
+<p id="close-tab-notice" role="status" hidden>Your browser blocked closing this tab. Please close it manually.</p>
 
 <div id="desc">
 <div style="text-align:center;clear:both;">
@@ -31,27 +31,5 @@
 	<div id="browser"></div>
 </div>
 <script src="scripts/all.js"></script>
-<script>
-(function () {
-	var button = document.getElementById("fullscreen-button");
-
-	function updateButton() {
-		var fullscreen = document.fullscreenElement;
-		button.textContent = fullscreen ? "Exit fullscreen" : "Fullscreen";
-		button.setAttribute("aria-label", fullscreen ? "Exit fullscreen" : "Enter fullscreen");
-	}
-
-	button.addEventListener("click", function () {
-		if (document.fullscreenElement) {
-			document.exitFullscreen();
-		} else if (document.documentElement.requestFullscreen) {
-			document.documentElement.requestFullscreen();
-		}
-	});
-
-	document.addEventListener("fullscreenchange", updateButton);
-	updateButton();
-}());
-</script>
 </body>
 </html>

@@ -133,18 +133,19 @@ em{
 	display: none;
 }
 
-#fullscreen-button{
+#close-tab-notice{
 	position: fixed;
-	right: 16px;
 	top: 16px;
+	left: 50%;
 	z-index: 100;
-	padding: 8px 12px;
-	border: 1px solid rgba(255, 255, 255, 0.35);
+	transform: translateX(-50%);
+	max-width: calc(100% - 32px);
+	padding: 10px 14px;
 	border-radius: 6px;
-	background: rgba(0, 0, 0, 0.55);
+	background: rgba(0, 0, 0, 0.75);
 	color: #fff;
-	font: 600 14px Tahoma, Arial, sans-serif;
-	cursor: pointer;
+	font-size: 14px;
+	text-align: center;
 }
 
 #desc a{

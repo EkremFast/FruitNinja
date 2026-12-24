@@ -465,7 +465,10 @@ define("scripts/main.js", function(exports){
 	                case fruit.isNewGameIcon:
 	                    sence.switchSence( "game-body" ); break;
 	                case fruit.isQuitIcon:
-	                    sence.switchSence( "quit-body" ); break;
+	                    window.close();
+	                    if( !window.closed )
+	                        document.getElementById( "close-tab-notice" ).hidden = false;
+	                    break;
 	            }
 	        return ;
 	    }
@@ -3478,6 +3481,10 @@ define("scripts/lib/ucren.js", function(exports){
 					var thisTouch = e.targetTouches[0];
 					coors[0] = thisTouch.clientX;
 					coors[1] = thisTouch.clientY;
+				}else if ( e.changedTouches && e.changedTouches.length ) {
+					var changedTouch = e.changedTouches[0];
+					coors[0] = changedTouch.clientX;
+					coors[1] = changedTouch.clientY;
 				}else{ 								// all others
 					coors[0] = e.clientX;
 					coors[1] = e.clientY;
@@ -3515,6 +3522,7 @@ define("scripts/lib/ucren.js", function(exports){
 				var target, draging;
 				target = this.target;
 				draging = target.draging;
+				var lx = draging.mouseX, ly = draging.mouseY;
 	
 				draging.documentSelectStart =
 					Ucren.addEvent( document, "selectstart", function( e ){
@@ -3535,21 +3543,32 @@ define("scripts/lib/ucren.js", function(exports){
 						var coors = this.getCoors( e );
 						draging.newMouseX = coors[0];
 						draging.newMouseY = coors[1];
+						if( this.type == "calc" ){
+							this.returnValue( coors[0] - lx, coors[1] - ly, coors[0], coors[1] );
+							lx = coors[0];
+							ly = coors[1];
+						}
 						e.stopPropagation && e.stopPropagation();
 						return e.returnValue = false;
 					}.bind( this ));
 	
 				draging.documentMouseUp =
-					Ucren.addEvent( document, this.TOUCH_END, function(){
+					Ucren.addEvent( document, this.TOUCH_END, function( e ){
+						if( this.type == "calc" ){
+							var coors = this.getCoors( e );
+							if( coors[0] != lx || coors[1] != ly )
+								this.returnValue( coors[0] - lx, coors[1] - ly, coors[0], coors[1] );
+						}
 						this.endDrag();
 					}.bind( this ));
 	
-				var lx, ly;
+				if( this.type == "calc" )
+					return;
 	
 				clearInterval( draging.timer );
 				draging.timer = setInterval( function(){
 					var x, y, dx, dy;
-					if( draging.newMouseX != lx && draging.newMouseY != ly ){
+					if( draging.newMouseX != lx || draging.newMouseY != ly ){
 						lx = draging.newMouseX;
 						ly = draging.newMouseY;
 						dx = draging.newMouseX - draging.mouseX;
