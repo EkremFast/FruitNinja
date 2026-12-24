@@ -133,6 +133,21 @@ em{
 	display: none;
 }
 
+#close-tab-notice{
+	position: fixed;
+	top: 16px;
+	left: 50%;
+	z-index: 100;
+	transform: translateX(-50%);
+	max-width: calc(100% - 32px);
+	padding: 10px 14px;
+	border-radius: 6px;
+	background: rgba(0, 0, 0, 0.75);
+	color: #fff;
+	font-size: 14px;
+	text-align: center;
+}
+
 #desc a{
 	color: #318fe1;
 }
