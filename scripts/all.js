@@ -121,9 +121,10 @@ define("scripts/control.js", function(exports){
 	var message = require("scripts/message");
 	var state = require("scripts/state");
 	
-	var canvasLeft, canvasTop;
+	var canvasLeft, canvasTop, canvasScale;
 	
 	canvasLeft = canvasTop = 0;
+	canvasScale = 1;
 	
 	exports.init = function(){
 		this.fixCanvasPos();
@@ -135,7 +136,7 @@ define("scripts/control.js", function(exports){
 	    var dragger = new Ucren.BasicDrag({ type: "calc" });
 	
 	    dragger.on( "returnValue", function( dx, dy, x, y, kf ){
-	    	if( kf = knife.through( x - canvasLeft, y - canvasTop ) )
+			if( kf = knife.through( ( x - canvasLeft ) / canvasScale, ( y - canvasTop ) / canvasScale ) )
 	            message.postMessage( kf, "slice" );
 	    });
 	
@@ -157,8 +158,10 @@ define("scripts/control.js", function(exports){
 		var de = document.documentElement;
 	
 		var fix = function( e ){
-		    canvasLeft = ( de.clientWidth - 640 ) / 2;
-		    canvasTop = ( de.clientHeight - 480 ) / 2 - 40;
+		    canvasScale = Math.min( de.clientWidth / 640, de.clientHeight / 480 );
+		    canvasLeft = ( de.clientWidth - 640 * canvasScale ) / 2;
+		    canvasTop = ( de.clientHeight - 480 * canvasScale ) / 2;
+		    document.documentElement.style.setProperty( "--game-scale", canvasScale );
 		};
 	
 		fix();
